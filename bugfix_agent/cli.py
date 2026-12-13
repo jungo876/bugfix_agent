@@ -65,7 +65,7 @@ def print_result(r: RunResult, run_dir: Path) -> None:
 
 def cmd_fix(args: argparse.Namespace) -> int:
     from .llm import ClaudeLLM
-    from .sandbox import make_sandbox
+    from .sandbox import SandboxUnavailable, make_sandbox
     from .trace import Tracer
     from .workspace import Workspace
 
@@ -94,7 +94,7 @@ def cmd_fix(args: argparse.Namespace) -> int:
     ws = Workspace.create(Path(args.repo))
     say(f"Workspace: {ws.path}", "dim")
     try:
-        with make_sandbox(args.sandbox, ws.path) as sandbox:
+        with make_sandbox(args.sandbox, ws.path, untrusted=bool(args.github_issue)) as sandbox:
             say(f"Sandbox: {sandbox.name}   Model: {args.model} ({args.effort})", "dim")
             agent = BugFixAgent(
                 ClaudeLLM(args.model, args.effort, fallbacks=not args.no_fallbacks),
@@ -103,6 +103,9 @@ def cmd_fix(args: argparse.Namespace) -> int:
                 on_event=None if args.quiet else print_event,
             )
             result = agent.run(issue_text)
+    except SandboxUnavailable as e:
+        say(f"Refusing to run: {e}", "bold red")
+        return 2
     finally:
         if not args.keep_workspace:
             ws.cleanup()

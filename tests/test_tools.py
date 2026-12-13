@@ -73,3 +73,27 @@ def test_truncate_keeps_head_and_tail():
     s = "HEAD" + "x" * 50_000 + "TAIL"
     t = truncate(s, 1000)
     assert t.startswith("HEAD") and t.endswith("TAIL") and len(t) < 1200
+
+
+# --- sandbox security -----------------------------------------------------------------------
+
+def test_sandbox_env_has_no_credentials(tmp_path, monkeypatch):
+    from bugfix_agent.sandbox import LocalSandbox
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-should-not-leak")
+    monkeypatch.setenv("GITHUB_TOKEN", "ghp_should_not_leak")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "aws-should-not-leak")
+    monkeypatch.setenv("PYTHONPATH_SECRET_TOKEN", "sneaky")  # allowed prefix, secret-looking name
+    out = LocalSandbox(tmp_path).run("env").output
+    for leaked in ("sk-ant-should-not-leak", "ghp_should_not_leak", "aws-should-not-leak", "sneaky"):
+        assert leaked not in out
+    assert "PATH=" in out, "ordinary variables still pass through"
+
+
+def test_untrusted_task_never_falls_back_to_unsandboxed(tmp_path, monkeypatch):
+    import pytest
+    from bugfix_agent import sandbox as sb
+    monkeypatch.setattr(sb, "docker_available", lambda: False)
+    with pytest.raises(sb.SandboxUnavailable):
+        sb.make_sandbox("auto", tmp_path, untrusted=True)
+    assert sb.make_sandbox("auto", tmp_path).name == "local", "trusted local use still works"
+    assert sb.make_sandbox("local", tmp_path, untrusted=True).name == "local", "explicit opt-in is honoured"
