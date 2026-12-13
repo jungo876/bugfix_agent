@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "An LLM agent that turns bug reports into verified patches, with a sandbox and a benchmark."
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["anthropic>=2.0", "rich>=13"]
+dependencies = ["anthropic>=2.20.0", "rich>=13"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
