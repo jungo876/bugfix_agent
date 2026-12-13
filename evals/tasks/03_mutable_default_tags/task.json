@@ -1,0 +1,6 @@
+{
+  "id": "03_mutable_default_tags",
+  "title": "New notes inherit tags from earlier notes",
+  "category": "python-gotcha",
+  "difficulty": "medium"
+}

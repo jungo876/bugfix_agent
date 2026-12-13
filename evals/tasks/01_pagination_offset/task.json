@@ -1,0 +1,6 @@
+{
+  "id": "01_pagination_offset",
+  "title": "First page of results skips items",
+  "category": "off-by-one",
+  "difficulty": "easy"
+}

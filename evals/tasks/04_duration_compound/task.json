@@ -1,0 +1,6 @@
+{
+  "id": "04_duration_compound",
+  "title": "Compound durations like 1h30m parsed wrong",
+  "category": "parsing",
+  "difficulty": "medium"
+}

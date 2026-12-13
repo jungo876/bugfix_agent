@@ -1,0 +1,6 @@
+{
+  "id": "06_lru_recency",
+  "title": "LRU cache evicts recently read keys",
+  "category": "data-structure",
+  "difficulty": "medium"
+}

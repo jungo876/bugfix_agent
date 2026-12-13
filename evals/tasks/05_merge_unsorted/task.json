@@ -1,0 +1,6 @@
+{
+  "id": "05_merge_unsorted",
+  "title": "merge_intervals wrong for unsorted input",
+  "category": "algorithm",
+  "difficulty": "easy"
+}

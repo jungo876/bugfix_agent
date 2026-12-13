@@ -1,0 +1,6 @@
+{
+  "id": "07_word_count_whitespace",
+  "title": "word_count wrong for empty text and newlines",
+  "category": "string-handling",
+  "difficulty": "easy"
+}

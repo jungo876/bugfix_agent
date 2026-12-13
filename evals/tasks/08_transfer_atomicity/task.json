@@ -1,0 +1,6 @@
+{
+  "id": "08_transfer_atomicity",
+  "title": "Failed transfers still credit the recipient",
+  "category": "state/atomicity",
+  "difficulty": "medium"
+}

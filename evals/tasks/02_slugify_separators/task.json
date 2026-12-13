@@ -1,0 +1,6 @@
+{
+  "id": "02_slugify_separators",
+  "title": "slugify produces repeated and trailing dashes",
+  "category": "string-handling",
+  "difficulty": "easy"
+}

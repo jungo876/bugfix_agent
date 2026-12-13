@@ -1,0 +1,6 @@
+{
+  "id": "09_env_bool_parsing",
+  "title": "FEATURE=false still enables the feature",
+  "category": "config/parsing",
+  "difficulty": "medium"
+}

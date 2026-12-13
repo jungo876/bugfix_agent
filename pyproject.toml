@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bugfix-agent"
+version = "0.1.0"
+description = "An LLM agent that turns bug reports into verified patches, with a sandbox and a benchmark."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["anthropic>=2.0", "rich>=13"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+swebench = ["datasets>=2.19"]
+
+[project.scripts]
+bugfix-agent = "bugfix_agent.cli:main"
+
+[tool.setuptools]
+packages = ["bugfix_agent"]
+
+[tool.setuptools.package-data]
+bugfix_agent = ["docker/Dockerfile"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["evals", "runs", ".venv", "*.egg-info"]
+addopts = "-p no:cacheprovider"
