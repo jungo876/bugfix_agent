@@ -12,7 +12,7 @@ dependencies = ["anthropic>=2.0", "rich>=13"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
-swebench = ["datasets>=2.19"]
+swebench = ["datasets>=5.2.0"]
 
 [project.scripts]
 bugfix-agent = "bugfix_agent.cli:main"
