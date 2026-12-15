@@ -7,6 +7,8 @@
 
 An autonomous coding agent that takes a bug report, reproduces it with a failing test, patches the code inside a sandbox, verifies the fix against the test suite, and optionally opens a pull request.
 
+**[Step through recorded runs](https://bugfix-agent-seven.vercel.app)**: a normal fix, a false "done" that the harness rejects, and a hostile issue contained by the sandbox. The sandbox, test output, grading and diffs are real; the model's words and choices were scripted ([demo/record.py](demo/record.py)), so it shows how the system behaves, not how often a model succeeds.
+
 It ships with its own benchmark: 10 bug-fix tasks graded on **hidden tests** the agent never sees, so the agent gets a measurable resolve rate.
 
 ```

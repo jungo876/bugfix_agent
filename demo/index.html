@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bugfix-agent: recorded runs</title>
+<meta name="description" content="Step through recorded runs of an LLM bug-fixing agent: real sandbox, real test output, real diffs.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23204a3a'/><path d='M4 8.5l2.6 2.6L12 5.4' stroke='white' stroke-width='2' fill='none'/></svg>">
+<style>
+:root { --bg:#f7f8f6; --card:#fff; --ink:#1b2420; --muted:#5d6a63; --line:#dfe4df; --accent:#1f6b4f; --bad:#a8321f; --badbg:#fbeeea; --goodbg:#e9f4ee; --code:#f1f4f0;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+@media (prefers-color-scheme: dark) { :root { --bg:#121614; --card:#1a201d; --ink:#e4eae6; --muted:#9aa8a0; --line:#2c3531; --accent:#6cc79f; --bad:#f0907d; --badbg:#33201c; --goodbg:#1b2f26; --code:#141916; } }
+* { box-sizing:border-box } [hidden] { display:none !important }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, "Segoe UI", Roboto, sans-serif }
+main { max-width:860px; margin:0 auto; padding:44px 20px 80px }
+h1 { font-size:30px; line-height:1.2; margin:0 0 10px; letter-spacing:-.01em } h2 { font-size:20px; margin:0 0 6px } h3 { font-size:15px; margin:26px 0 8px }
+p { margin:0 0 12px; max-width:68ch } a { color:var(--accent) }
+.note { color:var(--muted); font-size:14.5px }
+.tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:26px 0 }
+.tabs button { text-align:left; font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; cursor:pointer }
+.tabs button[aria-selected=true] { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent) }
+.tabs b { display:block; font-size:15px } .tabs span { color:var(--muted); font-size:13.5px }
+button:focus-visible, summary:focus-visible, a:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.controls { display:flex; gap:8px; margin:16px 0 22px; flex-wrap:wrap }
+.controls button { font:inherit; font-size:14.5px; padding:7px 14px; border-radius:6px; border:1px solid var(--line); background:var(--card); color:inherit; cursor:pointer }
+.controls .primary { background:var(--accent); border-color:var(--accent); color:var(--bg) } .controls button:disabled { opacity:.5; cursor:default }
+pre { font:13px/1.5 var(--mono); background:var(--code); border:1px solid var(--line); border-radius:6px; padding:10px 12px; margin:6px 0 0; overflow:auto; max-height:340px; white-space:pre-wrap; overflow-wrap:anywhere }
+.step { border-top:1px solid var(--line); padding:16px 0 18px; display:grid; grid-template-columns:30px 1fr; gap:8px }
+.step > .n { color:var(--muted); font:13px/1.8 var(--mono) } .step > div { min-width:0 }
+.tool { margin-top:10px } .tool code { font:13px/1.5 var(--mono); overflow-wrap:anywhere } .tool .name { color:var(--accent); font-weight:600 }
+.tool.err .name { color:var(--bad) } .tool.err pre { background:var(--badbg) } .tool.ok pre { background:var(--goodbg) }
+details summary { cursor:pointer; color:var(--muted); font-size:14px; margin-top:4px }
+.add { color:var(--accent) } .del { color:var(--bad) }
+.done { border:1px solid var(--accent); background:var(--goodbg); border-radius:8px; padding:14px 16px; margin-top:8px } .done p:last-child { margin:0 }
+@media (max-width:640px) { .tabs { grid-template-columns:1fr } main { padding-top:28px } h1 { font-size:25px } }
+</style>
+</head>
+<body>
+<main>
+  <h1>An agent that fixes bugs, and a harness that doesn't take its word for it</h1>
+  <p>bugfix-agent reads a bug report, reproduces it with a failing test, patches the code inside a locked-down Docker container, and is only done when the harness's own test run passes.</p>
+  <p class="note"><b>These are recordings.</b> The sandbox, command output, test results, hidden-test grading and diffs are real. The model's words and choices were scripted, because a live model needs a paid API key, so this page shows how the system behaves and not how often a model succeeds. <a href="https://github.com/jungo876/bugfix_agent">Source code</a></p>
+  <div class="tabs" role="tablist" aria-label="Recorded runs" id="tabs"></div>
+  <section id="run" role="tabpanel" aria-live="off"></section>
+  <noscript>This page needs JavaScript to show the recorded runs.</noscript>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
